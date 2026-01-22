@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.virginia.sde.reviews.MyReviewsController"
+            prefHeight="720.0" prefWidth="1280.0"
+            style="-fx-background-color: #FFF4E6;">
+    <children>
+        <!-- Title -->
+        <Label text="My Reviews"
+               style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #F08A5D;"
+               AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0" />
+
+        <!-- Back Button -->
+        <Button text="Back"
+                onAction="#goBack"
+                style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-background-color: #F08A5D; -fx-text-fill: white; -fx-padding: 8;"
+                AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0" />
+
+        <!-- TableView for Reviews -->
+        <TableView fx:id="reviewsTable"
+                   AnchorPane.topAnchor="80.0"
+                   AnchorPane.leftAnchor="20.0"
+                   AnchorPane.rightAnchor="20.0"
+                   AnchorPane.bottomAnchor="20.0">
+            <columns>
+                <TableColumn text="Subject" fx:id="subjectColumn" prefWidth="150.0" />
+                <TableColumn text="Number" fx:id="numberColumn" prefWidth="150.0" />
+                <TableColumn text="Rating" fx:id="ratingColumn" prefWidth="100.0" />
+                <TableColumn text="Comment" fx:id="commentColumn" prefWidth="600.0" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

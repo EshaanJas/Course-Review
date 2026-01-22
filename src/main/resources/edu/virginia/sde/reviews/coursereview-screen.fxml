@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.virginia.sde.reviews.CourseReviewScreenController"
+            prefHeight="720.0" prefWidth="1280.0"
+            style="-fx-background-color: linear-gradient(to bottom, #FFE5B4, #FFDAB9);">
+
+    <!-- Centered Box -->
+    <VBox alignment="CENTER" spacing="20"
+          style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 30; -fx-border-color: lightgray; -fx-border-width: 2; -fx-border-radius: 15;"
+          AnchorPane.topAnchor="50.0" AnchorPane.bottomAnchor="50.0"
+          AnchorPane.leftAnchor="150.0" AnchorPane.rightAnchor="150.0">
+
+        <!-- Course Info -->
+        <Label fx:id="courseLabel"
+               style="-fx-font-family: 'Verdana'; -fx-font-size: 24px; -fx-text-fill: #FF7F50; -fx-font-weight: bold;" />
+        <Label fx:id="averageRatingLabel"
+               style="-fx-font-family: 'Verdana'; -fx-font-size: 16px; -fx-text-fill: #FF4500;" />
+
+        <!-- Reviews List -->
+        <ListView fx:id="reviewsListView" prefHeight="200.0" prefWidth="600.0"
+                  style="-fx-background-color: #FFF8E1; -fx-border-color: lightgray; -fx-border-radius: 8; -fx-background-radius: 8;" />
+
+        <!-- Add/Edit Review Section -->
+        <TextField fx:id="reviewCommentField" promptText="Enter a comment (Optional)" prefWidth="600.0"
+                   style="-fx-background-color: #FFF8E1; -fx-border-color: lightgray; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8; -fx-font-family: 'Verdana';" />
+        <ComboBox fx:id="ratingComboBox" prefWidth="300.0"
+                  style="-fx-background-color: #FFF8E1; -fx-border-color: lightgray; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8; -fx-font-family: 'Verdana';" />
+        <Button text="Submit/Update Review" onAction="#handleSubmitReview"
+                style="-fx-background-color: #FFA07A; -fx-text-fill: white; -fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 8; -fx-font-weight: bold;" />
+
+        <!-- Delete Review Button -->
+        <Button text="Delete Review" textFill="red" onAction="#deleteReview"
+                style="-fx-background-color: #FA8072; -fx-text-fill: white; -fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 8; -fx-font-weight: bold;" />
+
+        <!-- Back Button -->
+        <Button text="Back To Course Search" onAction="#handleBack"
+                style="-fx-background-color: #FF8C00; -fx-text-fill: white; -fx-font-family: 'Arial'; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 8; -fx-font-weight: bold;" />
+
+        <!-- Message Label -->
+        <Label fx:id="messageLabel"
+               style="-fx-font-family: 'Arial'; -fx-font-size: 12px; -fx-text-fill: #FF4500;" />
+    </VBox>
+</AnchorPane>

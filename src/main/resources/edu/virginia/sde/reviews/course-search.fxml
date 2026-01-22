@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.virginia.sde.reviews.CourseSearchController"
+            prefHeight="720.0" prefWidth="1280.0"
+            style="-fx-background-color: #FFF4E6;">
+    <children>
+        <!-- My Reviews Button -->
+        <Button text="My Reviews" onAction="#showMyReviews" fx:id="myReviewsButton"
+                style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-background-color: #F08A5D; -fx-text-fill: white; -fx-padding: 8;"
+                AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" />
+
+        <!-- Log Out Button -->
+        <Button text="Log Out" onAction="#logOut" fx:id="logOutButton"
+                style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-background-color: #F08A5D; -fx-text-fill: white; -fx-padding: 8;"
+                AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
+
+        <!-- Main Content -->
+        <VBox alignment="CENTER" spacing="20"
+              AnchorPane.topAnchor="60.0" AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+            <!-- Title -->
+            <Label text="Course Search" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #F08A5D;" />
+
+            <!-- Search Section -->
+            <VBox spacing="10" alignment="CENTER">
+                <!-- Search Fields (Subject, Number, Title) -->
+                <GridPane hgap="20" vgap="10" alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="80" />
+                        <ColumnConstraints halignment="LEFT" minWidth="150" />
+                        <ColumnConstraints halignment="RIGHT" minWidth="80" />
+                        <ColumnConstraints halignment="LEFT" minWidth="150" />
+                        <ColumnConstraints halignment="RIGHT" minWidth="80" />
+                        <ColumnConstraints halignment="LEFT" minWidth="150" />
+                    </columnConstraints>
+
+                    <!-- Label for Subject -->
+                    <Label text="Subject:" style="-fx-font-size: 16px; -fx-text-fill: #F08A5D;"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="subjectField" promptText="e.g., CS"
+                               style="-fx-font-size: 14px; -fx-background-color: #FFFAF0;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <!-- Label for Number -->
+                    <Label text="Number:" style="-fx-font-size: 16px; -fx-text-fill: #F08A5D;"
+                           GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <TextField fx:id="numberField" promptText="e.g., 1110"
+                               style="-fx-font-size: 14px; -fx-background-color: #FFFAF0;"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <!-- Label for Title -->
+                    <Label text="Title:" style="-fx-font-size: 16px; -fx-text-fill: #F08A5D;"
+                           GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                    <TextField fx:id="titleField" promptText="e.g., Intro to Programming"
+                               style="-fx-font-size: 14px; -fx-background-color: #FFFAF0;"
+                               GridPane.columnIndex="5" GridPane.rowIndex="0" />
+                </GridPane>
+
+                <!-- Search Button -->
+                <Button text="Search" onAction="#searchCourses" fx:id="searchButton"
+                        style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-background-color: #F08A5D; -fx-text-fill: white; -fx-padding: 10;" />
+            </VBox>
+
+            <!-- Add Course Section -->
+            <VBox spacing="10" alignment="CENTER">
+                <!-- Title -->
+                <Label text="Add New Course" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #F08A5D;" />
+
+                <!-- Add Course Fields -->
+                <GridPane hgap="20" vgap="10" alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="80" />
+                        <ColumnConstraints halignment="LEFT" minWidth="150" />
+                        <ColumnConstraints halignment="RIGHT" minWidth="80" />
+                        <ColumnConstraints halignment="LEFT" minWidth="150" />
+                        <ColumnConstraints halignment="RIGHT" minWidth="80" />
+                        <ColumnConstraints halignment="LEFT" minWidth="150" />
+                    </columnConstraints>
+
+                    <!-- Label for Subject -->
+                    <Label text="Subject:" style="-fx-font-size: 16px; -fx-text-fill: #F08A5D;"
+                           GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="addSubjectField" promptText="e.g., CS"
+                               style="-fx-font-size: 14px; -fx-background-color: #FFFAF0;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <!-- Label for Number -->
+                    <Label text="Number:" style="-fx-font-size: 16px; -fx-text-fill: #F08A5D;"
+                           GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <TextField fx:id="addNumberField" promptText="e.g., 1110"
+                               style="-fx-font-size: 14px; -fx-background-color: #FFFAF0;"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <!-- Label for Title -->
+                    <Label text="Title:" style="-fx-font-size: 16px; -fx-text-fill: #F08A5D;"
+                           GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                    <TextField fx:id="addTitleField" promptText="e.g., Intro to Programming"
+                               style="-fx-font-size: 14px; -fx-background-color: #FFFAF0;"
+                               GridPane.columnIndex="5" GridPane.rowIndex="0" />
+                </GridPane>
+
+                <!-- Add Course Button -->
+                <Button text="Add Course" onAction="#addCourse" fx:id="addCourseButton"
+                        style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-background-color: #F08A5D; -fx-text-fill: white; -fx-padding: 10;" />
+
+                <!-- Feedback Message -->
+                <Label fx:id="messageText" textFill="RED" style="-fx-font-size: 14px;" alignment="CENTER" />
+            </VBox>
+
+            <!-- Results Table -->
+            <TableView fx:id="resultsTable" prefHeight="400.0" prefWidth="900.0">
+                <columns>
+                    <TableColumn text="Subject" fx:id="subjectColumn" prefWidth="150.0" />
+                    <TableColumn text="Number" fx:id="numberColumn" prefWidth="150.0" />
+                    <TableColumn text="Title" fx:id="titleColumn" prefWidth="450.0" />
+                    <TableColumn text="Average Rating" fx:id="ratingColumn" prefWidth="150.0" />
+                </columns>
+            </TableView>
+        </VBox>
+    </children>
+</AnchorPane>
